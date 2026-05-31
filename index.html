@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>614 Restore — Quote It. Track It. Scope It.</title>
+  <meta name="description" content="A unified ecosystem engineered for field contractors. No bloated features. Just raw production capacity from the truck to the job site." />
+  <meta property="og:title" content="614 Restore — Quote It. Track It. Scope It." />
+  <meta property="og:description" content="A unified ecosystem engineered for field contractors. No bloated features. Just raw production capacity from the truck to the job site." />
+  <meta property="og:url" content="https://apps.614restore.com" />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Barlow+Condensed:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0D0D0D;
+      --surface: #141414;
+      --card: #1A1A1A;
+      --border: #2C2C2C;
+      --scarlet: #BB0000;
+      --scarlet-hover: #990000;
+      --gold: #C8A928;
+      --gray: #6B7280;
+      --gray-light: #9CA3AF;
+      --white: #F0F0F0;
+      --muted: #555555;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── NAV ─────────────────────────────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.25rem 2.5rem;
+      background: rgba(13,13,13,0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+    }
+
+    .nav-logo img {
+      height: 42px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .nav-links a {
+      color: var(--gray-light);
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--white); }
+
+    .nav-cta {
+      background: var(--scarlet) !important;
+      color: #000 !important;
+      padding: 0.5rem 1.25rem !important;
+      border-radius: 3px !important;
+      font-weight: 800 !important;
+      letter-spacing: 0.08em !important;
+      transition: background 0.2s !important;
+    }
+
+    .nav-cta:hover { background: var(--scarlet-hover) !important; color: #fff !important; }
+
+    /* ── HERO ─────────────────────────────────────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8rem 2rem 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: radial-gradient(ellipse at 50% 35%, rgba(187,0,0,0.1) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: var(--scarlet);
+      margin-bottom: 1.75rem;
+      text-transform: uppercase;
+    }
+
+    .hero-headline {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 900;
+      font-size: clamp(3.5rem, 9vw, 7.5rem);
+      line-height: 0.92;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+      margin-bottom: 1.75rem;
+    }
+
+    .hero-headline .dot { color: var(--scarlet); }
+
+    .hero-sub {
+      max-width: 580px;
+      font-size: clamp(1.1rem, 2.2vw, 1.3rem);
+      color: var(--gray-light);
+      font-weight: 400;
+      margin-bottom: 2.75rem;
+      line-height: 1.75;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn-primary {
+      background: var(--scarlet);
+      color: #000;
+      font-weight: 800;
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.9rem 2.25rem;
+      border: none;
+      border-radius: 3px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn-primary:hover { background: var(--scarlet-hover); color: #fff; transform: translateY(-1px); }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--white);
+      font-weight: 600;
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.9rem 2.25rem;
+      border: 1px solid #3a3a3a;
+      border-radius: 3px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: border-color 0.2s, transform 0.15s;
+    }
+
+    .btn-secondary:hover { border-color: #666; transform: translateY(-1px); }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--muted);
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      animation: nudge 2.5s ease-in-out infinite;
+    }
+
+    .scroll-hint::after {
+      content: '';
+      width: 1px;
+      height: 36px;
+      background: linear-gradient(to bottom, var(--muted), transparent);
+    }
+
+    @keyframes nudge {
+      0%, 100% { opacity: 0.4; transform: translateX(-50%) translateY(0); }
+      50% { opacity: 0.9; transform: translateX(-50%) translateY(5px); }
+    }
+
+    /* ── DIVIDER ──────────────────────────────────────────────────────────── */
+    hr { border: none; border-top: 1px solid var(--border); }
+
+    /* ── SECTION LABELS ───────────────────────────────────────────────────── */
+    .section-label {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--scarlet);
+      margin-bottom: 0.6rem;
+    }
+
+    .section-title {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(2rem, 4.5vw, 3.25rem);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      margin-bottom: 3rem;
+    }
+
+    /* ── ECOSYSTEM GRID ───────────────────────────────────────────────────── */
+    .ecosystem-wrap {
+      padding: 5rem 2.5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .ecosystem-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border: 1px solid var(--border);
+    }
+
+    .product-card {
+      padding: 2.5rem;
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .product-card:last-child { border-right: none; }
+
+    .product-card.dimmed { opacity: 0.72; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      padding: 0.28rem 0.65rem;
+      border-radius: 2px;
+      margin-bottom: 1.75rem;
+      width: fit-content;
+    }
+
+    .badge::before {
+      content: '';
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: currentColor;
+      flex-shrink: 0;
+    }
+
+    .card-logo {
+      width: auto;
+      height: 64px;
+      object-fit: contain;
+      object-position: left center;
+      margin-bottom: 1.25rem;
+      display: block;
+    }
+
+    .badge-gold { background: rgba(200,169,40,0.12); color: var(--gold); border: 1px solid rgba(200,169,40,0.28); }
+    .badge-soon { background: rgba(200,169,40,0.1); color: #d4b84a; border: 1px solid rgba(200,169,40,0.25); }
+    .badge-prod { background: rgba(187,0,0,0.1); color: #e05555; border: 1px solid rgba(187,0,0,0.25); }
+
+    .card-name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 2.75rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      line-height: 1;
+      margin-bottom: 0.4rem;
+    }
+
+    .card-name .suffix { color: var(--gold); }
+
+    .card-tagline {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--scarlet);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 1.1rem;
+    }
+
+    .card-desc {
+      font-size: 1rem;
+      color: var(--gray-light);
+      line-height: 1.72;
+      flex: 1;
+      margin-bottom: 2rem;
+    }
+
+    .card-actions { display: flex; flex-direction: column; gap: 0.75rem; margin-top: auto; }
+
+    .btn-card-red {
+      background: var(--scarlet);
+      color: #000;
+      font-weight: 800;
+      font-size: 0.75rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      padding: 0.8rem 1.25rem;
+      border: none;
+      border-radius: 3px;
+      cursor: pointer;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      transition: background 0.2s;
+    }
+
+    .btn-card-red:hover { background: var(--scarlet-hover); color: #fff; }
+
+    .btn-card-outline {
+      background: transparent;
+      color: var(--gray-light);
+      font-weight: 600;
+      font-size: 0.75rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      padding: 0.8rem 1.25rem;
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      cursor: pointer;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .btn-card-outline:hover { border-color: #555; color: var(--white); }
+
+    .early-access-form { width: 100%; }
+
+    .form-row {
+      display: flex;
+      gap: 0;
+      width: 100%;
+    }
+
+    .form-email {
+      flex: 1;
+      background: #111;
+      border: 1px solid #3a3a3a;
+      border-right: none;
+      border-radius: 3px 0 0 3px;
+      color: var(--white);
+      font-size: 0.78rem;
+      padding: 0.78rem 1rem;
+      outline: none;
+      transition: border-color 0.2s;
+      min-width: 0;
+    }
+
+    .form-email::placeholder { color: var(--muted); }
+    .form-email:focus { border-color: var(--scarlet); }
+
+    .form-submit {
+      background: var(--scarlet);
+      color: #000;
+      font-weight: 800;
+      font-size: 1rem;
+      border: none;
+      border-radius: 0 3px 3px 0;
+      padding: 0 1.1rem;
+      cursor: pointer;
+      transition: background 0.2s;
+      flex-shrink: 0;
+    }
+
+    .form-submit:hover { background: var(--scarlet-hover); color: #fff; }
+
+    .form-success {
+      font-size: 0.75rem;
+      color: #4ade80;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-align: center;
+      margin-top: 0.5rem;
+      padding: 0.5rem;
+      background: rgba(74,222,128,0.08);
+      border-radius: 3px;
+    }
+
+    .card-eta {
+      font-size: 0.65rem;
+      color: var(--muted);
+      text-align: center;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.25rem 0;
+    }
+
+    /* ── BLUEPRINT ────────────────────────────────────────────────────────── */
+    .blueprint-wrap {
+      padding: 5rem 2.5rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .blueprint-flow {
+      display: grid;
+      grid-template-columns: 1fr 72px 1fr 72px 1fr;
+      align-items: center;
+      gap: 0;
+    }
+
+    .bp-step {
+      padding: 2.25rem 2rem;
+      border: 1px solid var(--border);
+      background: var(--card);
+      text-align: center;
+    }
+
+    .bp-num {
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+
+    .bp-verb {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 2.75rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      color: var(--scarlet);
+      line-height: 1;
+      margin-bottom: 0.2rem;
+    }
+
+    .bp-app {
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .bp-desc {
+      font-size: 0.95rem;
+      color: var(--gray-light);
+      line-height: 1.65;
+    }
+
+    .bp-arrow {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0 0.5rem;
+    }
+
+    .arrow-shaft {
+      width: 100%;
+      height: 2px;
+      background: var(--scarlet);
+      position: relative;
+    }
+
+    .arrow-shaft::after {
+      content: '';
+      position: absolute;
+      right: -1px;
+      top: -4px;
+      width: 0;
+      height: 0;
+      border-left: 9px solid var(--scarlet);
+      border-top: 5px solid transparent;
+      border-bottom: 5px solid transparent;
+    }
+
+    .arrow-label {
+      font-size: 0.58rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.4;
+    }
+
+    /* ── SPECS ────────────────────────────────────────────────────────────── */
+    .specs-wrap {
+      padding: 5rem 2.5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .specs-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border: 1px solid var(--border);
+    }
+
+    .specs-col {
+      padding: 2.5rem;
+    }
+
+    .specs-col:first-child { border-right: 1px solid var(--border); }
+
+    .specs-col-title {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 1.75rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+      font-family: 'Inter', monospace;
+    }
+
+    .spec-row {
+      padding-bottom: 1.5rem;
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid #1e1e1e;
+    }
+
+    .spec-row:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+    .spec-key {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--white);
+      margin-bottom: 0.3rem;
+    }
+
+    .spec-val {
+      font-size: 0.975rem;
+      color: var(--gray-light);
+      line-height: 1.65;
+    }
+
+    .metric-row {
+      padding-bottom: 2rem;
+      margin-bottom: 2rem;
+      border-bottom: 1px solid #1e1e1e;
+    }
+
+    .metric-row:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+    .metric-num {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 4.5rem;
+      font-weight: 900;
+      color: var(--scarlet);
+      line-height: 1;
+      margin-bottom: 0.3rem;
+    }
+
+    .metric-desc {
+      font-size: 0.975rem;
+      color: var(--gray-light);
+      line-height: 1.6;
+    }
+
+    /* ── FOOTER ───────────────────────────────────────────────────────────── */
+    .footer-wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2.25rem 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-brand img {
+      height: 32px;
+      width: auto;
+      object-fit: contain;
+      opacity: 0.6;
+    }
+
+    .footer-links { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+
+    .footer-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.78rem;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--gray-light); }
+
+    .footer-copy {
+      color: var(--muted);
+      font-size: 0.72rem;
+      width: 100%;
+    }
+
+    /* ── RESPONSIVE ───────────────────────────────────────────────────────── */
+    @media (max-width: 900px) {
+      .ecosystem-grid { grid-template-columns: 1fr; }
+      .product-card { border-right: none; border-bottom: 1px solid var(--border); }
+      .product-card:last-child { border-bottom: none; }
+
+      .blueprint-flow { grid-template-columns: 1fr; }
+      .bp-arrow { transform: rotate(90deg); padding: 0.75rem 0; }
+      .arrow-shaft { width: 40px; }
+
+      .specs-grid { grid-template-columns: 1fr; }
+      .specs-col:first-child { border-right: none; border-bottom: 1px solid var(--border); }
+    }
+
+    @media (max-width: 600px) {
+      nav { padding: 1rem 1.25rem; }
+      .nav-links a:not(.nav-cta) { display: none; }
+      .ecosystem-wrap, .blueprint-wrap, .specs-wrap { padding: 4rem 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="/" class="nav-logo">
+      <img src="614restore-logo.png" alt="614 Restore" />
+    </a>
+    <div class="nav-links">
+      <a href="#ecosystem">Products</a>
+      <a href="#blueprint">How It Works</a>
+      <a href="#specs">Specs</a>
+      <a href="https://quotemgr.614restore.com" class="nav-cta">Sign In</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-eyebrow">614 Restore LLC &mdash; Contractor Technology Suite</div>
+    <h1 class="hero-headline">
+      QUOTE IT<span class="dot">.</span><br>TRACK IT<span class="dot">.</span><br>SCOPE IT<span class="dot">.</span>
+    </h1>
+    <p class="hero-sub">
+      A unified ecosystem engineered for field contractors. No bloated features. Just raw production capacity from the truck to the job site.
+    </p>
+    <div class="hero-actions">
+      <a href="https://quotemgr.614restore.com" class="btn-primary">&#9654;&nbsp; Deploy the Suite</a>
+      <a href="#specs" class="btn-secondary">View Specs</a>
+    </div>
+    <div class="scroll-hint">Scroll</div>
+  </div>
+
+  <hr />
+
+  <!-- ECOSYSTEM GRID -->
+  <div class="ecosystem-wrap" id="ecosystem">
+    <div class="section-label">The Ecosystem</div>
+    <div class="section-title">Three Tools. One Operating System.</div>
+
+    <div class="ecosystem-grid">
+
+      <!-- QUOTEMGR -->
+      <div class="product-card">
+        <img src="quotemgr-logo.png" alt="QuoteMGR" class="card-logo" />
+        <div class="badge badge-gold">v1.0 Live</div>
+        <div class="card-name">Quote<span class="suffix">MGR</span></div>
+        <div class="card-tagline">Build Quotes That Win Jobs.</div>
+        <p class="card-desc">
+          Generate professional estimates right from the truck. Digital signatures, tiered pricing, AI-assisted estimation, and instant PDF delivery — built for the pace of restoration.
+        </p>
+        <div class="card-actions">
+          <a href="https://quotemgr.614restore.com" class="btn-card-red">&#8594;&nbsp; Sign In</a>
+          <a href="https://quotemgr.614restore.com" class="btn-card-outline">Get Started Free</a>
+        </div>
+      </div>
+
+      <!-- TRUSSCTR -->
+      <div class="product-card dimmed">
+        <img src="trussctr-logo.png" alt="TrussCTR" class="card-logo" />
+        <div class="badge badge-soon">Coming Soon</div>
+        <div class="card-name">Truss<span class="suffix">CTR</span></div>
+        <div class="card-tagline">A CRM you can Truss.</div>
+        <p class="card-desc">
+          Track jobs, pipelines, and lead workflows seamlessly. Full CRM lifecycle management built for the pace of a production restoration operation.
+        </p>
+        <div class="card-actions">
+          <form action="https://formspree.io/f/maqkbllv" method="POST" class="early-access-form">
+            <input type="hidden" name="product" value="TrussCTR Early Access" />
+            <input type="hidden" name="_subject" value="TrussCTR Early Access Signup" />
+            <div class="form-row">
+              <input type="email" name="email" placeholder="your@email.com" required class="form-email" />
+              <button type="submit" class="form-submit">&#8594;</button>
+            </div>
+            <p class="form-success" style="display:none;">&#10003; You're on the list!</p>
+          </form>
+          <div class="card-eta">Launching within 30 days</div>
+        </div>
+      </div>
+
+      <!-- SCOPEMGR -->
+      <div class="product-card dimmed">
+        <img src="scopemgr-logo.png" alt="ScopeMGR" class="card-logo" />
+        <div class="badge badge-soon">Coming Soon</div>
+        <div class="card-name">Scope<span class="suffix">MGR</span></div>
+        <div class="card-tagline">Bulletproof scoping.</div>
+        <p class="card-desc">
+          Capture damage, photos, and justifications to insurance standards. Contingency agreements, change orders, and completion certificates — with verified photo signatures for fraud prevention. Launching mobile-first, web app to follow.
+        </p>
+        <div class="card-actions">
+          <form action="https://formspree.io/f/maqkbllv" method="POST" class="early-access-form">
+            <input type="hidden" name="product" value="ScopeMGR Early Access" />
+            <input type="hidden" name="_subject" value="ScopeMGR Early Access Signup" />
+            <div class="form-row">
+              <input type="email" name="email" placeholder="your@email.com" required class="form-email" />
+              <button type="submit" class="form-submit">&#8594;</button>
+            </div>
+            <p class="form-success" style="display:none;">&#10003; You're on the list!</p>
+          </form>
+          <div class="card-eta">iOS First &mdash; Web App to Follow</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <hr />
+
+  <!-- INTEROPERABILITY BLUEPRINT -->
+  <div class="blueprint-wrap" id="blueprint">
+    <div class="section-label">Interoperability Blueprint</div>
+    <div class="section-title">One Pipeline. Zero Manual Entry.</div>
+
+    <div class="blueprint-flow">
+
+      <div class="bp-step">
+        <div class="bp-num">Step 01</div>
+        <div class="bp-verb">Scope It</div>
+        <div class="bp-app">ScopeMGR</div>
+        <p class="bp-desc">Document the loss on-site. Photos, measurements, and damage justifications captured to insurance standards.</p>
+      </div>
+
+      <div class="bp-arrow">
+        <div class="arrow-shaft"></div>
+        <div class="arrow-label">Data auto-populates line items</div>
+      </div>
+
+      <div class="bp-step">
+        <div class="bp-num">Step 02</div>
+        <div class="bp-verb">Quote It</div>
+        <div class="bp-app">QuoteMGR</div>
+        <p class="bp-desc">Price it out and send the contract. Tiered estimates, digital signatures, and instant PDF delivery.</p>
+      </div>
+
+      <div class="bp-arrow">
+        <div class="arrow-shaft"></div>
+        <div class="arrow-label">Pipeline syncs instantly</div>
+      </div>
+
+      <div class="bp-step">
+        <div class="bp-num">Step 03</div>
+        <div class="bp-verb">Track It</div>
+        <div class="bp-app">TrussCTR</div>
+        <p class="bp-desc">Manage the production build and full CRM lifecycle from signed contract through job completion.</p>
+      </div>
+
+    </div>
+  </div>
+
+  <hr />
+
+  <!-- TECHNICAL SPECS -->
+  <div class="specs-wrap" id="specs">
+    <div class="section-label">Technical Specs &amp; Performance Logs</div>
+    <div class="section-title">Built to Perform. Engineered to Scale.</div>
+
+    <div class="specs-grid">
+
+      <div class="specs-col">
+        <div class="specs-col-title">// System Architecture</div>
+
+        <div class="spec-row">
+          <div class="spec-key">Cross-Platform</div>
+          <div class="spec-val">Built for ultra-fast performance on mobile, tablet, and web. Native iOS and full web app on every tool in the suite.</div>
+        </div>
+
+        <div class="spec-row">
+          <div class="spec-key">Offline Capability</div>
+          <div class="spec-val">Data caches locally and syncs automatically when cell service returns. Built for job sites, not office parks.</div>
+        </div>
+
+        <div class="spec-row">
+          <div class="spec-key">Security</div>
+          <div class="spec-val">End-to-end data integrity powered by Supabase infrastructure with row-level security and encrypted authentication.</div>
+        </div>
+
+        <div class="spec-row">
+          <div class="spec-key">Verified Signatures</div>
+          <div class="spec-val">Photo-captured audit trail at the moment of signing. Fraud prevention built in — not bolted on.</div>
+        </div>
+      </div>
+
+      <div class="specs-col">
+        <div class="specs-col-title">// Operational Metrics</div>
+
+        <div class="metric-row">
+          <div class="metric-num">98%</div>
+          <div class="metric-desc">Faster estimation speed compared to traditional manual templates and spreadsheet workflows.</div>
+        </div>
+
+        <div class="metric-row">
+          <div class="metric-num">0%</div>
+          <div class="metric-desc">Fragmented data. One single source of truth across all three apps in the ecosystem.</div>
+        </div>
+
+        <div class="metric-row">
+          <div class="metric-num">3×</div>
+          <div class="metric-desc">More jobs tracked simultaneously — without adding headcount or administrative overhead.</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <hr />
+
+  <!-- FOOTER -->
+  <div class="footer-wrap">
+    <div class="footer-brand">
+      <img src="614restore-logo.svg" alt="614 Restore LLC" onerror="this.src='614restore-logo.png'" />
+    </div>
+    <div class="footer-links">
+      <a href="https://quotemgr.614restore.com/terms">Terms</a>
+      <a href="https://quotemgr.614restore.com/privacy">Privacy</a>
+      <a href="mailto:quotemgr@614restore.com">Contact</a>
+    </div>
+    <div class="footer-copy">&copy; 2026 614 Restore LLC. All rights reserved.</div>
+  </div>
+
+  <script>
+    document.querySelectorAll('.early-access-form').forEach(form => {
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = form.querySelector('.form-submit');
+        const success = form.querySelector('.form-success');
+        btn.disabled = true;
+        btn.textContent = '...';
+        try {
+          const res = await fetch(form.action, {
+            method: 'POST',
+            body: new FormData(form),
+            headers: { 'Accept': 'application/json' }
+          });
+          if (res.ok) {
+            form.querySelector('.form-row').style.display = 'none';
+            success.style.display = 'block';
+          } else {
+            btn.disabled = false;
+            btn.innerHTML = '&#8594;';
+            alert('Something went wrong. Please try again.');
+          }
+        } catch {
+          btn.disabled = false;
+          btn.innerHTML = '&#8594;';
+          alert('Something went wrong. Please try again.');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
